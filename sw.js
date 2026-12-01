@@ -1,4 +1,4 @@
-const CACHE = "seances-hg90-v2";
+const CACHE = "seances-hg90-v5";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -11,7 +11,6 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  // Polices Google : gardées en cache après la première ouverture
   if (url.hostname.endsWith("fonts.googleapis.com") || url.hostname.endsWith("fonts.gstatic.com")) {
     e.respondWith(caches.open(CACHE).then(async c => {
       const hit = await c.match(req);
@@ -21,7 +20,6 @@ self.addEventListener("fetch", e => {
     return;
   }
   if (url.origin !== location.origin) return;
-  // Fichiers de l'app : réseau d'abord (pour les mises à jour), cache si hors ligne
   e.respondWith(fetch(req).then(r => {
     const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return r;
   }).catch(() => caches.match(req).then(r => r || caches.match("./index.html"))));

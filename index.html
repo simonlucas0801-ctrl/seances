@@ -131,6 +131,9 @@ const EX = {
   rpa:{n:"Rowing poitrine appuyée",q:"chest supported row machine",c:["Assis face au dossier, poitrine collée au coussin","Coudes vers l'arrière le long du corps","Serre les omoplates 1 s, épaules basses"]},
   rpb:{n:"Rowing assis poulie basse",q:"rowing assis poulie basse",c:["Dos droit, genoux légèrement fléchis","Tire vers le nombril, serre les omoplates","Ne balance pas le buste"]},
   pom:{n:"Pompes",q:"pompes bonne exécution",c:["Corps gainé, fessiers serrés","Mains un peu plus larges que les épaules","Poitrine près du sol à chaque rep"]},
+  dml:{n:"Développé militaire à genoux, poulie basse",q:"kneeling cable overhead press",c:["À genoux juste au-dessus de la sortie de la poulie basse, câble entre les genoux","Barre devant les épaules, abdos et fessiers serrés","Pousse au-dessus de la tête sans cambrer, redescends sous le menton"]},
+  rpe:{n:"Rowing coudes écartés, poitrine appuyée",q:"chest supported rear delt row machine",c:["Même position que le rowing poitrine appuyée","Coudes écartés, à hauteur d'épaules","Tire en ouvrant les coudes vers l'arrière, pause 1 s, charge plus légère"]},
+  pik:{n:"Pompes piquées (pike push-ups)",q:"pike push up tutorial",c:["Fesses hautes, corps en V à l'envers","Descends la tête entre les mains, coudes vers l'arrière","Plus dur : pieds surélevés sur le siège"]},
   ela:{n:"Élévations latérales, poulie basse",q:"élévation latérale poulie basse",c:["Un bras à la fois, câble devant toi","Monte jusqu'à hauteur d'épaule, coude légèrement fléchi","Descente lente, sans élan"]},
   tme:{n:"Tirage menton, poulie basse",q:"tirage menton poulie basse",c:["Prise largeur d'épaules","Coudes toujours plus hauts que les mains","Monte jusque sous le menton"]},
   fpu:{n:"Face pull, poulie haute",q:"face pull poulie exécution",c:["Poulie à hauteur de visage (à genoux si besoin)","Tire vers le visage en écartant les mains","Coudes hauts, pause 1 s"]},
@@ -151,10 +154,10 @@ const EX = {
 // [id, séries, reps, repos en secondes]
 const DAYS = [
   {s:"Lun",t:"Pec / Dos",x:[["dev",4,"8-10",120],["tvl",4,"8-10",120],["fly",3,"12",75],["rpa",3,"10-12",90],["pom",2,"max",90]]},
-  {s:"Mar",t:"Épaules / Bras",x:[["ela",4,"12-15",60],["tme",3,"10-12",75],["fpu",3,"15",60],["cur",3,"10-12",60],["ext",3,"10-12",60],["mar",2,"12",60]]},
+  {s:"Mar",t:"Épaules / Bras",x:[["pik",4,"8-12",90],["dml",3,"8-10",90],["rpe",3,"12-15",60],["cur",3,"10-12",60],["ext",3,"10-12",60],["mar",2,"12",60]]},
   {s:"Mer",t:"Jambes / Abdos",x:[["pre",4,"10-12",120],["prh",3,"12",90],["lcd",3,"12 / jambe",60],["fbu",3,"10 / jambe",90],["mol",4,"15-20",60],["cru",3,"15",60]]},
   {s:"Jeu",t:"Repos",x:null},
-  {s:"Ven",t:"Push",x:[["dev",4,"6-8",120],["fly",3,"12-15",75],["ela",4,"12-15",60],["exo",3,"12",60],["dip",3,"max",90]]},
+  {s:"Ven",t:"Push",x:[["dev",4,"6-8",120],["fly",3,"12-15",75],["pik",3,"8-12",90],["exo",3,"12",60],["dip",3,"max",90]]},
   {s:"Sam",t:"Pull",x:[["tvs",4,"8-10",120],["rpa",4,"8-10",120],["rpb",3,"12",90],["shr",3,"12-15",60],["cpb",3,"10-12",60]]},
   {s:"Dim",t:"Repos",x:null}
 ];
@@ -168,7 +171,8 @@ const store = {
 let day = (new Date().getDay()+6)%7;
 let done = store.get("hg90-done",{});
 let kg = store.get("hg90-kg",{}), prevKg = store.get("hg90-prev",{});
-const NOKG = new Set(["pom","dip"]);
+const NOKG = new Set(["pom","dip","pik"]);
+try{if(!localStorage.getItem("hg90-v4")){["1-0","1-1","1-2","4-2"].forEach(k=>{delete kg[k];delete prevKg[k]});store.set("hg90-kg",kg);store.set("hg90-prev",prevKg);localStorage.setItem("hg90-v4","1")}}catch(e){}
 
 const daysEl = document.getElementById("days");
 DAYS.forEach((d,i)=>{
